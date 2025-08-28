@@ -1,0 +1,889 @@
+/* Room3View Frontend Styles */
+
+/* Container Styles */
+.room3view-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background: #000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.room3view-viewer {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Loading Overlay */
+.room3view-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+}
+
+.loading-content {
+    text-align: center;
+    color: white;
+    max-width: 300px;
+}
+
+.loading-spinner {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+}
+
+.spinner-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top-color: #007cba;
+    border-radius: 50%;
+    animation: spin 1.2s linear infinite;
+}
+
+.spinner-ring:nth-child(2) {
+    border-top-color: rgba(0, 124, 186, 0.6);
+    animation-delay: -0.4s;
+    transform: scale(0.8);
+}
+
+.spinner-ring:nth-child(3) {
+    border-top-color: rgba(0, 124, 186, 0.3);
+    animation-delay: -0.8s;
+    transform: scale(0.6);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 16px;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.loading-progress {
+    width: 100%;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #007cba, #00a0e6);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Controls */
+.room3view-controls-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1001;
+}
+
+.controls-top {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    pointer-events: auto;
+}
+
+.controls-bottom {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    pointer-events: auto;
+}
+
+.room-breadcrumb {
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+}
+
+.room-breadcrumb .separator {
+    margin: 0 8px;
+    opacity: 0.6;
+}
+
+.room-breadcrumb .property-name {
+    opacity: 0.8;
+}
+
+.room-breadcrumb .room-name {
+    font-weight: 600;
+}
+
+.controls-left,
+.controls-right {
+    display: flex;
+    gap: 8px;
+}
+
+.controls-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    margin: 0 20px;
+}
+
+.control-btn {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.control-btn:hover {
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.1);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.control-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+}
+
+.room-selector {
+    min-width: 200px;
+}
+
+.room-dropdown {
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+}
+
+.room-dropdown option {
+    background: #000;
+    color: white;
+}
+
+/* Waypoints */
+.room3view-waypoint {
+    position: absolute;
+    z-index: 1000;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.3s ease;
+}
+
+.room3view-waypoint:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+.waypoint-marker {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s ease;
+}
+
+.waypoint-marker.pulse {
+    animation: pulse 2s infinite;
+}
+
+.waypoint-marker.bounce {
+    animation: bounce 1.5s infinite;
+}
+
+.waypoint-marker.rotate {
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.waypoint-label {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.room3view-waypoint:hover .waypoint-label {
+    opacity: 1;
+}
+
+.waypoint-tooltip {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    max-width: 200px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.room3view-waypoint:hover .waypoint-tooltip {
+    opacity: 1;
+}
+
+/* Hotspots */
+.room3view-hotspot {
+    position: absolute;
+    z-index: 999;
+    cursor: pointer;
+    user-select: none;
+}
+
+.hotspot-marker {
+    width: 24px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #007cba;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    animation: hotspotPulse 2s infinite;
+}
+
+.hotspot-marker:hover {
+    transform: scale(1.3);
+    background: #007cba;
+    color: white;
+}
+
+@keyframes hotspotPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 124, 186, 0.7); }
+    50% { box-shadow: 0 0 0 10px rgba(0, 124, 186, 0); }
+}
+
+.hotspot-marker .dashicons {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.hotspot-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.hotspot-popup {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    max-width: 250px;
+    font-size: 14px;
+    display: none;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hotspot-popup h4 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.hotspot-popup .hotspot-content {
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.hotspot-popup .hotspot-media img,
+.hotspot-popup .hotspot-media video {
+    width: 100%;
+    border-radius: 4px;
+}
+
+/* Floor Plan Overlay */
+.room3view-floorplan-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+}
+
+.floorplan-container {
+    background: white;
+    border-radius: 12px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.floorplan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.floorplan-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.close-floorplan {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.close-floorplan:hover {
+    background: #f0f0f0;
+    color: #000;
+}
+
+.floorplan-content {
+    padding: 20px;
+}
+
+.floorplan-image-wrapper {
+    position: relative;
+    text-align: center;
+}
+
+.floorplan-image-wrapper img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.room-markers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.room-marker {
+    position: absolute;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+}
+
+.marker-dot {
+    width: 12px;
+    height: 12px;
+    background: #007cba;
+    border: 3px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.room-marker:hover .marker-dot {
+    transform: scale(1.5);
+    background: #ff6b35;
+}
+
+.room-marker.active .marker-dot {
+    background: #ff6b35;
+    animation: activeMarkerPulse 1.5s infinite;
+}
+
+@keyframes activeMarkerPulse {
+    0%, 100% { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(255, 107, 53, 0.7); }
+    50% { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 0 8px rgba(255, 107, 53, 0); }
+}
+
+.marker-label {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.room-marker:hover .marker-label {
+    opacity: 1;
+}
+
+.floor-selector {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.floor-btn {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background: white;
+    color: #666;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.floor-btn:hover {
+    border-color: #007cba;
+    color: #007cba;
+}
+
+.floor-btn.active {
+    background: #007cba;
+    color: white;
+    border-color: #007cba;
+}
+
+/* Info Panel */
+.room3view-info-panel {
+    position: fixed;
+    top: 50px;
+    right: 20px;
+    width: 300px;
+    max-height: calc(100vh - 100px);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    z-index: 10001;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+}
+
+.room3view-info-panel.show {
+    transform: translateX(0);
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+.info-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.close-info {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #666;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.close-info:hover {
+    background: #e9ecef;
+    color: #000;
+}
+
+.info-content {
+    padding: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.info-section {
+    margin-bottom: 20px;
+}
+
+.info-section:last-child {
+    margin-bottom: 0;
+}
+
+.info-section h4 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #007cba;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-section p {
+    margin: 0;
+    line-height: 1.5;
+    color: #666;
+}
+
+.info-details,
+.info-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-details li,
+.info-features li {
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: #666;
+}
+
+.info-details li:last-child,
+.info-features li:last-child {
+    border-bottom: none;
+}
+
+.info-features li:before {
+    content: "✓ ";
+    color: #007cba;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+/* Error States */
+.room3view-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: #666;
+    padding: 40px 20px;
+}
+
+.error-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.error-message {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.retry-button {
+    background: #007cba;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.retry-button:hover {
+    background: #005a8b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .room3view-container {
+        border-radius: 4px;
+    }
+    
+    .controls-top,
+    .controls-bottom {
+        left: 10px;
+        right: 10px;
+    }
+    
+    .controls-bottom {
+        bottom: 10px;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .controls-center {
+        margin: 0;
+        order: -1;
+    }
+    
+    .control-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .control-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .room-breadcrumb {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+    
+    .floorplan-container {
+        max-width: 95vw;
+        max-height: 95vh;
+    }
+    
+    .floorplan-header,
+    .floorplan-content {
+        padding: 15px;
+    }
+    
+    .room3view-info-panel {
+        top: 20px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+    }
+    
+    .waypoint-label,
+    .waypoint-tooltip {
+        font-size: 11px;
+    }
+    
+    .hotspot-popup {
+        max-width: 200px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .room3view-container {
+        height: 400px;
+    }
+    
+    .controls-left,
+    .controls-right {
+        gap: 4px;
+    }
+    
+    .control-btn {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .control-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .room-dropdown {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+    
+    .waypoint-marker {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .hotspot-marker {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .hotspot-popup {
+        max-width: 180px;
+        font-size: 12px;
+    }
+}
+
+/* High DPI / Retina Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .waypoint-marker svg,
+    .control-btn svg {
+        transform: scale(1.5);
+        transform-origin: center;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .floorplan-container {
+        background: #1a1a1a;
+        color: white;
+    }
+    
+    .floorplan-header {
+        background: #2a2a2a;
+        border-bottom-color: #333;
+    }
+    
+    .floorplan-header h3 {
+        color: white;
+    }
+    
+    .close-floorplan:hover {
+        background: #333;
+        color: white;
+    }
+    
+    .floor-btn {
+        background: #2a2a2a;
+        color: white;
+        border-color: #444;
+    }
+    
+    .floor-btn:hover {
+        border-color: #007cba;
+    }
+    
+    .room3view-info-panel {
+        background: #1a1a1a;
+        color: white;
+    }
+    
+    .info-header {
+        background: #2a2a2a;
+        border-bottom-color: #333;
+    }
+    
+    .info-header h3 {
+        color: white;
+    }
+    
+    .close-info:hover {
+        background: #333;
+        color: white;
+    }
+    
+    .info-details li,
+    .info-features li {
+        border-bottom-color: #333;
+    }
+}
+
+/* Animation Performance */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .room3view-container {
+        position: relative !important;
+        page-break-inside: avoid;
+    }
+    
+    .room3view-controls-wrapper,
+    .room3view-loading-overlay {
+        display: none !important;
+    }
+}
